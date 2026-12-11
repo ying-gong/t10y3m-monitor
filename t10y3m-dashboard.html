@@ -3,303 +3,431 @@
 <head data-page-node-id="CO8QBY8AeYalAumz0TtTIT">
 <meta charset="UTF-8" data-page-node-id="eCRivP6oARmatlTwsjoDqz">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="7LhldA88JREA38JaaGICyV">
-<title>美债10Y-3M利差监控 | T10Y3M Spread Monitor</title>
+<title>每日盘面例报 · WorkBuddy</title>
 <style>
-  :root {
-    --bg: #0f1117;
-    --card-bg: #1a1d28;
-    --card-border: #2a2d3a;
-    --text: #e0e0e0;
-    --text-secondary: #888;
-    --accent: #4a90d9;
-    --danger: #e74c3c;
-    --warning: #f39c12;
-    --safe: #27ae60;
-    --spread: #5dade2;
-    --btn-bg: #252836;
-    --btn-active: #3a4a6b;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 20px;
-  }
-  .container { max-width: 960px; margin: 0 auto; }
 
-  .header { text-align: center; padding: 28px 0 16px; border-bottom: 1px solid var(--card-border); margin-bottom: 22px; }
-  .header h1 { font-size: 23px; font-weight: 700; letter-spacing: 1px; }
-  .header .subtitle { color: var(--text-secondary); font-size: 13px; margin-top: 4px; }
+:root {
+  --bg:#0a0c13; --card:#151a26; --card-2:#1a2030;
+  --border:#262d40; --border-soft:rgba(255,255,255,.055);
+  --text:#e9edf7; --text-2:#9aa5bb; --text-3:#6d7790;
+  --up:#ff5f6d; --down:#2fd39a;
+  --blue:#6c9cff; --violet:#a98bff; --gold:#f2b95c; --cyan:#4fd6c8; --orange:#ff9a5c;
+  --danger:#e74c3c; --warning:#f39c12; --safe:#27ae60; --spread:#5dade2; --accent:#6c9cff;
+  --btn-bg:#252a3a; --btn-active:#3a4a6b;
+  --shadow:0 18px 50px rgba(0,0,0,.42); --radius:18px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--text); min-height:100vh; padding:26px 18px 60px;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(108,156,255,.13), transparent 70%),
+    radial-gradient(700px 420px at 92% 4%, rgba(169,139,255,.10), transparent 70%),
+    linear-gradient(180deg,#0a0c13 0%,#0b0e17 55%,#090b12 100%);
+  background-attachment:fixed;
+}
+.container { max-width:1060px; margin:0 auto; }
 
-  .spread-card {
-    background: var(--card-bg); border: 1px solid var(--card-border);
-    border-radius: 16px; padding: 28px 24px; text-align: center; margin-bottom: 18px;
-  }
-  .spread-label { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; letter-spacing: 2px; }
-  .spread-value { font-size: 60px; font-weight: 800; line-height: 1; transition: color 0.4s; }
-  .spread-date { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
-  .spread-status {
-    display: inline-block; padding: 4px 16px; border-radius: 20px;
-    font-size: 13px; font-weight: 600; margin-top: 10px; letter-spacing: 1px;
-  }
+/* ===== HERO ===== */
+.hero {
+  display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  padding:8px 4px 26px; margin-bottom:22px; border-bottom:1px solid var(--border-soft); flex-wrap:wrap;
+}
+.kicker { display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:2.4px;
+  color:var(--blue); font-weight:700; text-transform:uppercase; margin-bottom:12px; }
+.live-dot { width:7px; height:7px; border-radius:50%; background:var(--down);
+  box-shadow:0 0 0 4px rgba(47,211,154,.14),0 0 12px var(--down); }
+.hero-title { font-size:32px; font-weight:800; letter-spacing:.5px; line-height:1.25;
+  background:linear-gradient(100deg,#fff 0%,#cfdbff 55%,#9fb6ff 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-sub { color:var(--text-2); font-size:13px; margin-top:9px; letter-spacing:.3px; }
+.hero-right { text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.hero-date { font-size:19px; font-weight:800; letter-spacing:.5px; color:var(--text); font-variant-numeric:tabular-nums; }
+.hero-stamp { font-size:11px; color:var(--text-3); }
+.hero-tags { display:flex; gap:7px; margin-top:3px; flex-wrap:wrap; justify-content:flex-end; }
+.tag { font-size:10px; padding:4px 10px; border-radius:20px; border:1px solid var(--border);
+  color:var(--text-2); background:rgba(255,255,255,.03); }
+.tag-a { border-color:rgba(108,156,255,.35); color:#a9c4ff; background:rgba(108,156,255,.08); }
+.tag-b { border-color:rgba(242,185,92,.3); color:#f2cd90; background:rgba(242,185,92,.07); }
 
-  .yield-row { display: flex; justify-content: center; gap: 36px; margin-top: 14px; font-size: 14px; flex-wrap: wrap; }
-  .yield-item { text-align: center; }
-  .yield-item .label { color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
-  .yield-item .value { font-size: 20px; font-weight: 700; margin-top: 3px; }
+/* ===== 主卡片：每日解读 ===== */
+.brief-card {
+  position:relative; background:linear-gradient(180deg,rgba(28,34,52,.96),rgba(19,23,35,.98));
+  border:1px solid var(--border); border-radius:var(--radius); padding:26px 26px 22px;
+  box-shadow:var(--shadow); margin-bottom:26px; overflow:hidden;
+}
+.brief-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--violet) 35%,var(--gold) 65%,var(--cyan)); }
+.brief-head { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  padding-bottom:18px; margin-bottom:20px; border-bottom:1px solid var(--border-soft); }
+.brief-head-l { display:flex; align-items:center; gap:13px; }
+.brief-icon { font-size:24px; width:46px; height:46px; display:grid; place-items:center; border-radius:13px;
+  background:linear-gradient(140deg,rgba(108,156,255,.2),rgba(169,139,255,.12));
+  border:1px solid rgba(108,156,255,.28); }
+.brief-head h2 { font-size:19px; font-weight:750; letter-spacing:.5px; }
+.brief-head-sub { font-size:11.5px; color:var(--text-3); margin-top:4px; letter-spacing:.4px; }
+.brief-legend { display:flex; gap:14px; font-size:11px; color:var(--text-3); }
+.brief-legend span { display:flex; align-items:center; gap:5px; }
+.lg { width:8px; height:8px; border-radius:2px; display:inline-block; }
+.lg.up { background:var(--up); } .lg.down { background:var(--down); } .lg.warn { background:var(--gold); }
 
-  .chart-card {
-    background: var(--card-bg); border: 1px solid var(--card-border);
-    border-radius: 14px; padding: 18px 20px 10px; margin-bottom: 16px;
-  }
-  .chart-card h3 { font-size: 13px; color: var(--text-secondary); letter-spacing: 1px; margin-bottom: 4px; }
+.brief-summary { display:flex; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+.brief-date { font-size:15px; font-weight:800; color:var(--text); font-variant-numeric:tabular-nums;
+  padding:6px 13px; border-radius:9px; background:rgba(108,156,255,.1);
+  border:1px solid rgba(108,156,255,.3); }
+.brief-week { font-size:12px; color:var(--blue); font-weight:700; }
+.brief-summary h3 { font-size:15px; font-weight:650; color:var(--text-2); }
 
-  /* time range buttons */
-  .range-bar {
-    display: flex; justify-content: center; gap: 6px; margin: 10px 0 6px; flex-wrap: wrap;
-  }
+.brief-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media (max-width:760px) { .brief-grid { grid-template-columns:1fr; } }
+.sec { --c:var(--blue); position:relative; background:rgba(255,255,255,.022);
+  border:1px solid var(--border-soft); border-radius:13px; padding:16px 17px 14px; overflow:hidden;
+  transition:border-color .2s,transform .2s,background .2s; }
+.sec:hover { border-color:rgba(255,255,255,.13); background:rgba(255,255,255,.038); transform:translateY(-1px); }
+.sec::before { content:''; position:absolute; left:0; top:14px; bottom:14px; width:3px;
+  border-radius:0 3px 3px 0; background:var(--c); opacity:.85; }
+.sec[data-cat="global"] { --c:var(--blue); }
+.sec[data-cat="ashare"] { --c:var(--violet); }
+.sec[data-cat="holding"] { --c:var(--gold); }
+.sec[data-cat="forecast"] { --c:var(--cyan); }
+.sec[data-cat="signal"] { --c:var(--orange); }
+.sec[data-cat="meta"] { --c:var(--text-3); }
+.sec-head { display:flex; align-items:center; gap:9px; margin-bottom:11px; }
+.sec-icon { font-size:14px; width:26px; height:26px; display:grid; place-items:center; border-radius:8px;
+  background:rgba(255,255,255,.05); border:1px solid var(--border); }
+.sec-head h4 { font-size:13.5px; font-weight:700; letter-spacing:.4px; color:var(--text); }
+.sec-tag { margin-left:auto; font-size:10px; color:var(--c); border:1px solid var(--border);
+  padding:3px 9px; border-radius:20px; background:rgba(255,255,255,.03); letter-spacing:.5px; }
+.sec-list { list-style:none; }
+.sec-list li { position:relative; padding:7px 0 7px 15px; font-size:13px; line-height:1.75;
+  color:var(--text-2); border-bottom:1px dashed rgba(255,255,255,.045); }
+.sec-list li:last-child { border-bottom:none; }
+.sec-list li::before { content:''; position:absolute; left:2px; top:14px; width:5px; height:5px;
+  border-radius:50%; background:var(--c); opacity:.7; }
+.sec-list strong { color:var(--text); font-weight:700; }
+.up { color:var(--up); font-weight:700; font-variant-numeric:tabular-nums; }
+.down { color:var(--down); font-weight:700; font-variant-numeric:tabular-nums; }
+.brief-foot { margin-top:16px; padding-top:14px; border-top:1px solid var(--border-soft);
+  font-size:11px; color:var(--text-3); line-height:1.7; }
 
-  .indicator-btn {
-    background: var(--btn-bg); color: var(--text-secondary); border: 1px solid transparent;
-    padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 13px;
-    font-weight: 500; transition: all 0.2s; font-family: inherit; white-space: nowrap;
-  }
-  .indicator-btn:hover { background: #303545; color: #ccc; }
-  .indicator-btn.active {
-    background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600;
-  }
-  .range-btn {
-    background: var(--btn-bg); color: var(--text-secondary); border: 1px solid transparent;
-    padding: 7px 18px; border-radius: 8px; cursor: pointer; font-size: 13px;
-    font-weight: 500; transition: all 0.2s; font-family: inherit;
-  }
-  .range-btn:hover { background: #303545; color: #ccc; }
-  .range-btn.active {
-    background: var(--btn-active); color: #fff; border-color: var(--accent);
-    font-weight: 600;
-  }
+/* ===== 底部小卡片：指标速览 ===== */
+.mini-card { background:linear-gradient(180deg,rgba(21,25,37,.9),rgba(16,19,29,.95));
+  border:1px solid var(--border); border-radius:16px; padding:20px 22px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25); }
+.mini-head { display:flex; justify-content:space-between; align-items:center; gap:14px;
+  flex-wrap:wrap; margin-bottom:14px; }
+.mini-head h2 { font-size:15px; font-weight:700; color:var(--text); }
+.mini-sub { font-size:10.5px; color:var(--text-3); margin-top:3px; letter-spacing:.3px; }
+.mini-badge { font-size:10px; color:var(--text-3); border:1px dashed var(--border);
+  padding:4px 10px; border-radius:20px; }
 
-  .chart-container { position: relative; width: 100%; height: 340px; }
-  canvas { width: 100%; height: 100%; }
+.spread-card { background:rgba(255,255,255,.022); border:1px solid var(--border-soft);
+  border-radius:12px; padding:16px 18px; margin-bottom:12px; }
+.spread-main { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+.spread-label { font-size:10.5px; color:var(--text-3); letter-spacing:1.6px; margin-bottom:4px; }
+.spread-value { font-size:38px; font-weight:800; line-height:1.05; letter-spacing:-1px; }
+.spread-date { font-size:10.5px; color:var(--text-3); margin-top:5px; }
+.spread-status { display:inline-block; padding:5px 14px; border-radius:20px; font-size:11.5px;
+  font-weight:700; letter-spacing:.5px; }
+.yield-row { display:flex; gap:24px; margin-top:12px; padding-top:11px;
+  border-top:1px solid var(--border-soft); flex-wrap:wrap; }
+.yield-item { text-align:left; }
+.yield-item .label { color:var(--text-3); font-size:10px; }
+.yield-item .value { font-size:15px; font-weight:700; margin-top:2px; }
+.yield-op { color:var(--text-3); align-self:center; font-size:16px; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.chart-card { background:rgba(255,255,255,.018); border:1px solid var(--border-soft);
+  border-radius:12px; padding:14px 16px 10px; margin-bottom:12px; }
+.chart-card h3 { font-size:11px; color:var(--text-3); letter-spacing:1px; margin-bottom:6px; }
+.chart-container { position:relative; width:100%; height:190px; }
+canvas { width:100%; height:100%; }
+.indicator-toggle { display:flex; justify-content:center; gap:5px; margin:0 0 14px; flex-wrap:wrap; }
+.range-bar { display:flex; justify-content:center; gap:5px; margin:9px 0 5px; flex-wrap:wrap; }
+.indicator-btn { background:var(--btn-bg); color:var(--text-2); border:1px solid transparent;
+  padding:6px 16px; border-radius:20px; cursor:pointer; font-size:11.5px; font-weight:600;
+  transition:all .2s; font-family:inherit; white-space:nowrap; }
+.indicator-btn:hover { background:#2e3448; color:#ccc; }
+.indicator-btn.active { background:var(--blue); color:#fff; border-color:var(--blue);
+  box-shadow:0 3px 14px rgba(108,156,255,.28); }
+.range-btn { background:var(--btn-bg); color:var(--text-3); border:1px solid transparent;
+  padding:5px 13px; border-radius:7px; cursor:pointer; font-size:11px; transition:all .2s; font-family:inherit; }
+.range-btn:hover { background:#2e3448; color:#ccc; }
+.range-btn.active { background:var(--btn-active); color:#fff; border-color:var(--blue); font-weight:700; }
 
-  .card {
-    background: var(--card-bg); border: 1px solid var(--card-border);
-    border-radius: 12px; padding: 18px;
-  }
-  .card h3 { font-size: 13px; color: var(--text-secondary); letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-  .card h3 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:12px; }
+@media (max-width:620px) { .grid { grid-template-columns:1fr; } }
+.card { background:rgba(255,255,255,.02); border:1px solid var(--border-soft);
+  border-radius:11px; padding:13px 15px; }
+.card h3 { font-size:11px; color:var(--text-3); letter-spacing:.8px; margin-bottom:8px;
+  display:flex; align-items:center; gap:7px; }
+.card h3 .dot { width:7px; height:7px; border-radius:50%; display:inline-block; }
+.threshold-list { list-style:none; font-size:11.5px; }
+.threshold-list li { display:flex; justify-content:space-between; align-items:center; padding:7px 0;
+  border-bottom:1px solid rgba(255,255,255,.045); color:var(--text-2); }
+.threshold-list li:last-child { border-bottom:none; }
+.threshold-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:7px; }
+.threshold-val { font-weight:700; font-family:'SF Mono','Consolas',monospace; }
 
-  .threshold-list { list-style: none; font-size: 13px; }
-  .threshold-list li {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
-  }
-  .threshold-list li:last-child { border-bottom: none; }
-  .threshold-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
-  .threshold-val { font-weight: 700; font-family: 'SF Mono', 'Consolas', monospace; }
+.mini-details { border:1px solid var(--border-soft); border-radius:11px; padding:0 14px;
+  margin-bottom:10px; background:rgba(255,255,255,.015); }
+.mini-details summary { cursor:pointer; font-size:11.5px; color:var(--text-2); padding:11px 0;
+  list-style:none; user-select:none; }
+.mini-details summary::-webkit-details-marker { display:none; }
+.mini-details summary::before { content:'▸ '; color:var(--blue); }
+.mini-details[open] summary::before { content:'▾ '; }
+.mini-details[open] summary { border-bottom:1px solid var(--border-soft); }
+.info-card { background:transparent; border:none; border-radius:0; padding:12px 0; }
+.info-card h3 { font-size:12px; margin-bottom:8px; color:var(--text-2); }
+.info-card p { font-size:11.5px; line-height:1.75; color:var(--text-3); }
+.info-card strong { color:var(--text-2); }
 
-  .info-card {
-    background: var(--card-bg); border: 1px solid var(--card-border);
-    border-radius: 12px; padding: 18px; margin-bottom: 16px;
-  }
-  .info-card p { font-size: 13px; line-height: 1.8; color: var(--text-secondary); }
-  .info-card strong { color: var(--text); }
+.refresh-bar { display:flex; justify-content:center; align-items:center; gap:12px; padding:8px 0 4px; }
+.btn-refresh { background:var(--blue); color:#fff; border:none; padding:8px 20px; border-radius:8px;
+  cursor:pointer; font-size:12px; font-weight:700; transition:opacity .2s; font-family:inherit; }
+.btn-refresh:hover { opacity:.85; } .btn-refresh:disabled { opacity:.5; cursor:not-allowed; }
+.last-update { font-size:10.5px; color:var(--text-3); }
+.source { text-align:center; font-size:10px; color:#4d5568; padding:8px 0 2px; }
+.source a { color:#666; }
 
-  .refresh-bar { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 12px 0; }
-  .btn-refresh {
-    background: var(--accent); color: #fff; border: none; padding: 10px 24px;
-    border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600;
-    transition: opacity 0.2s; font-family: inherit;
-  }
-  .btn-refresh:hover { opacity: 0.85; }
-  .btn-refresh:disabled { opacity: 0.5; cursor: not-allowed; }
-  .last-update { font-size: 12px; color: var(--text-secondary); }
+.text-danger { color:#e74c3c; } .text-warning { color:#f39c12; }
+.text-safe { color:#27ae60; } .text-normal { color:#5dade2; }
+.text-muted { color:var(--text-3); font-size:10px; text-align:center; }
+.loading { animation:pulse 1.5s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.5; } }
+.status-danger { background:rgba(231,76,60,.15); color:#e74c3c; border:1px solid rgba(231,76,60,.3); }
+.status-warning { background:rgba(243,156,18,.15); color:#f39c12; border:1px solid rgba(243,156,18,.3); }
+.status-safe { background:rgba(39,174,96,.15); color:#27ae60; border:1px solid rgba(39,174,96,.3); }
+.status-normal { background:rgba(74,144,217,.15); color:#5dade2; border:1px solid rgba(74,144,217,.3); }
+.event-tag { font-size:10px; padding:1px 6px; border-radius:4px; background:rgba(255,255,255,.08);
+  color:var(--text-2); display:inline-block; margin-right:4px; }
+.mini-details[open] { padding-bottom:10px; }
+.mini-details .chart-card { margin:12px 0; }
+.mini-details .grid { margin-bottom:6px; }
+.mini-details .info-card + .info-card { border-top:1px solid var(--border-soft); }
 
-  .source { text-align: center; font-size: 11px; color: #555; padding: 10px; }
-  .source a { color: #666; }
-
-  .loading { animation: pulse 1.5s infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-
-  .status-danger { background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); }
-  .status-warning { background: rgba(243,156,18,0.15); color: #f39c12; border: 1px solid rgba(243,156,18,0.3); }
-  .status-safe { background: rgba(39,174,96,0.15); color: #27ae60; border: 1px solid rgba(39,174,96,0.3); }
-  .status-normal { background: rgba(74,144,217,0.15); color: #5dade2; border: 1px solid rgba(74,144,217,0.3); }
-
-  .text-danger { color: #e74c3c; }
-  .text-warning { color: #f39c12; }
-  .text-safe { color: #27ae60; }
-  .text-normal { color: #5dade2; }
-  .text-muted { color: var(--text-secondary); font-size: 11px; }
-
-  /* Key event markers */
-  .event-tag {
-    font-size: 10px; padding: 1px 6px; border-radius: 4px;
-    background: rgba(255,255,255,0.08); color: var(--text-secondary);
-    display: inline-block; margin-right: 4px;
-  }
 </style>
 </head>
-<body data-page-node-id="TC944XDDcy1VTwNSknQyZg">
-<div class="container" data-page-node-id="1Y7ClTAY26nDRD6TFSAKp6">
+<body>
+<div class="container">
 
-  <div class="header" data-page-node-id="HIl8kfmfwkf4ChhRiNtB88">
-    <h1 id="headerTitle" data-page-node-id="Wj3fkyk1WxGzDyjX6p6wC1">📈 美债10Y-3M利差监控</h1>
-    <div class="subtitle" id="headerSub" data-page-node-id="CgLKWL4SWCYZlIfgFCv58H">US 10-Year Minus 3-Month Treasury Yield Spread</div>
-  </div>
-
-  <!-- Main Spread Card -->
-  <div class="spread-card" id="spreadCard" data-page-node-id="syWtBgdaHhIZznbg0cEoAv">
-    <div class="spread-label" id="spreadLabel" data-page-node-id="JfFJnzXAqZ9QghtQxLR3Ak">当前利差</div>
-    <div class="spread-value loading" id="spreadValue" data-page-node-id="zzStaH6k21t7HFdWYcA8YR">--</div>
-    <div class="spread-date" id="spreadDate" data-page-node-id="RFOFKvMBO6ggS6RFeA5Gjp">加载中...</div>
-    <div class="spread-status" id="spreadStatus" data-page-node-id="fNPAJAAcjSmWmw7FrH8TKC">加载中...</div>
-    <div class="yield-row" data-page-node-id="JRB8xUqOuDWn1KRGr9Xe53">
-      <div class="yield-item" data-page-node-id="5CfJ4tChek8O8HwPFAJj7C">
-        <div class="label" data-page-node-id="wryERm57hjGlqsaDMI0J59">📊 10Y 国债</div>
-        <div class="value loading" id="yield10Y" data-page-node-id="nLDXWVpguDAP43EwRlX1TH">--</div>
-      </div>
-      <div class="yield-item" style="color:var(--text-secondary);align-self:center;font-size:20px;" data-page-node-id="t0lujdg6Df9mDCbiLALCoM">−</div>
-      <div class="yield-item" data-page-node-id="UJ2rlOMcXY1wwcT3W33wqa">
-        <div class="label" data-page-node-id="QkZdVpMiPFsqx1wQ7liLEe">📉 3M 国债</div>
-        <div class="value loading" id="yield3M" data-page-node-id="q5Nkp7B0Lbm5pSxk7zPC7a">--</div>
-      </div>
-      <div class="yield-item" style="color:var(--text-secondary);align-self:center;font-size:20px;" data-page-node-id="ykYUPIEQaQ79kk6GjEEExv">=</div>
-      <div class="yield-item" data-page-node-id="ZKU0pySUQ9V5qyWUsDAKyc">
-        <div class="label" data-page-node-id="emqb2FaKWpT2FUXgrnvDqq">利差</div>
-        <div class="value loading" id="yieldSpread" data-page-node-id="VApQ7hEgzPDscFglWRG2V5">--</div>
+  <!-- ===== HERO：每日例报主标题 ===== -->
+  <header class="hero">
+    <div class="hero-left">
+      <div class="kicker"><span class="live-dot"></span> WORKBUDDY · DAILY MARKET BRIEF</div>
+      <h1 class="hero-title">今日盘面 · 持仓影响速览</h1>
+      <p class="hero-sub">前一日新闻 × 隔夜外盘 × A股开盘 —— 短期 / 长期影响分层，附盯盘信号</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-date" id="briefDateBadge">2026-12-11 · 周五</div>
+      <div class="hero-stamp">每工作日 10:00（北京时间）自动更新</div>
+      <div class="hero-tags">
+        <span class="tag tag-a">5 只持仓</span>
+        <span class="tag tag-b">4 项盯盘信号</span>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- Chart with time range selector -->
-  <div class="chart-card" data-page-node-id="7FUqth27yhGDbB8bgiVafe">
-    <h3 data-page-node-id="3XcUk3KTMTkZYkuRb1CbDU">📉 历史利差走势</h3>
-    
-    <div class="indicator-toggle" id="indicatorToggle" style="display:flex;justify-content:center;gap:4px;margin:12px 0 6px;" data-page-node-id="Vs8JSrZB2DMCOaaerqBzYK">
-      <button class="indicator-btn active" data-idx="t10y3m" data-page-node-id="Txqb1z17To9ScQ6vO7kgRw">美债10Y-3M利差</button>
-      <button class="indicator-btn" data-idx="shiller" data-page-node-id="vCeWFY3779SUqC93ZpVDNj">标普500席勒市盈率</button>
+  <!-- ===== 主内容：每日解读 ===== -->
+  <section class="brief-card" id="infoDaily">
+    <div class="brief-head">
+      <div class="brief-head-l">
+        <span class="brief-icon">🗓️</span>
+        <div>
+          <h2>每日解读</h2>
+          <div class="brief-head-sub">新闻影响 · 短期 / 长期 · 持仓信号 · 今日预判</div>
+        </div>
+      </div>
+      <div class="brief-legend">
+        <span><i class="lg up"></i>上涨</span>
+        <span><i class="lg down"></i>下跌</span>
+        <span><i class="lg warn"></i>预警</span>
+      </div>
     </div>
-    <div class="chart-container" data-page-node-id="6Nc2MTU6sMoLj6LL36dfGf">
-      <canvas id="spreadChart" data-page-node-id="lxsIHtOGGZl5mHLR5ZUPBw"></canvas>
-    </div>
-    <div class="range-bar" id="rangeBar" data-page-node-id="HIMsnvLAo68HreXskfAGNF">
-      <button class="range-btn" data-range="3mo" data-page-node-id="Al2LLHZzHMLhO8xBMVTOmV">3个月</button>
-      <button class="range-btn active" data-range="1y" data-page-node-id="pK2TFMJkCrv9IkHifY4RUf">1年</button>
-      <button class="range-btn" data-range="5y" data-page-node-id="AAPkTCHH6CGb9tTaGBNKE0">5年</button>
-      <button class="range-btn" data-range="10y" data-page-node-id="KnoqtyJOirn9eAPnMR8VS7">10年</button>
-      <button class="range-btn" data-range="max" data-page-node-id="29i6uJ1wjcO2ftME38le2e">成立以来</button>
-    </div>
-    <div style="text-align:center;" class="text-muted" id="rangeInfo" data-page-node-id="8WbkhIRFg4i0pKrySJP8Eu"></div>
-  </div>
-
-  <!-- Threshold + History -->
-  <div class="grid" id="cardT10Threshold" data-page-node-id="J5hMaiVUXc2G4pF9s3gs1e">
-    <div class="card" data-page-node-id="n8clBIVCpn4T99kqJgcw3O">
-      <h3 data-page-node-id="btzjyajVbKNLOJ5ynDNRDr"><span class="dot" style="background:var(--warning);" data-page-node-id="hbgDkbGHTr8dAE4w7xsyUA"></span>预警阈值</h3>
-      <ul class="threshold-list" data-page-node-id="YSgqqCD8VLM326tfoFuUJR">
-        <li data-page-node-id="fFyObC9EGqS442FZJpe0gG">
-          <span data-page-node-id="9FeCHNW5FICl0pfxCHwXVt"><span class="threshold-dot" style="background:#5dade2;" data-page-node-id="dsWRpA0WOwvDkUPJsDYBk8"></span>正常区间</span>
-          <span class="threshold-val text-normal" data-page-node-id="GqN9KwaTwxiM6aZNQy8F4F">&gt; 1.00%</span>
-        </li>
-        <li data-page-node-id="b9MzJcoAMJTU11XfVgD0c5">
-          <span data-page-node-id="QaktSr1iWBdfWHb43Udga6"><span class="threshold-dot" style="background:#f39c12;" data-page-node-id="ygQBQagLE7p0wFotCQxmAn"></span>趋平预警</span>
-          <span class="threshold-val text-warning" data-page-node-id="68XOy6pZRpt9FrsIDABZeZ">0.00% ~ 1.00%</span>
-        </li>
-        <li data-page-node-id="Zii94Xq61eY5sYKa85rwou">
-          <span data-page-node-id="6iX2PSIvKS8CnQl10F5j0I"><span class="threshold-dot" style="background:#e74c3c;" data-page-node-id="szDSv6ueAHepCzGr5jxal0"></span>倒挂（衰退信号）</span>
-          <span class="threshold-val text-danger" data-page-node-id="C3B2dNFvmUIv7Qa49A19Vk">&lt; 0.00%</span>
-        </li>
-      </ul>
-    </div>
-    <div class="card" data-page-node-id="fJODAWZfKQW3ZLcOmRWr9I">
-      <h3 data-page-node-id="P2xAqHK26NYiHzgOXP4lOS"><span class="dot" style="background:var(--accent);" data-page-node-id="xFRBFlcRWEQNnRgFMvMV1u"></span>历史参考</h3>
-      <ul class="threshold-list" data-page-node-id="qaBBDG5Qz0qEw5mrQZpFja">
-        <li data-page-node-id="NRi46G0ffci1WwQSKobkXC">
-          <span data-page-node-id="C0aozUByBKLI3yIPuXgFPj">历史均值（1982至今）</span>
-          <span class="threshold-val" data-page-node-id="k4mKRjmnyy3XCVFqPazus0">~1.50%</span>
-        </li>
-        <li data-page-node-id="HnwY1OYcxqvUBUCFEcrtlC">
-          <span data-page-node-id="3OaeTkmpL1qBqJEsQz0yZJ">最近一次倒挂</span>
-          <span class="threshold-val" data-page-node-id="MYKOnyA7ioHNCAYuW9tgCh">2022.07 → 2024.09</span>
-        </li>
-        <li data-page-node-id="JRj92ffyHChENnUhnRjWOb">
-          <span data-page-node-id="LHHtoB5ru6eOX1pxw1KrKO">倒挂最深（2023.06）</span>
-          <span class="threshold-val text-danger" data-page-node-id="ZFwdxv1DfReUYqIJ3kW6C9">-1.88%</span>
-        </li>
-        <li data-page-node-id="x7HCbC55Gaf3p4b3xEQGbm">
-          <span data-page-node-id="oSCyI4Guxmd1FNIK2rxn4k">本轮转正时间</span>
-          <span class="threshold-val text-safe" data-page-node-id="os7WzplFbqHCtZ9WKxefWD">2024年9月</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="card" id="cardShillerThreshold" style="display:none;" data-page-node-id="awJdqzfnNFJbtsDfc4V31c">
-      <h3 data-page-node-id="8TtQ8VNini1zjomXH2FZXM"><span class="dot" style="background:#f39c12;" data-page-node-id="byXRTEWnhVBAX5Qa8DoPit"></span>估值区间</h3>
-      <ul class="threshold-list" data-page-node-id="H14iIfs1llG1E1pxxm5LZO">
-        <li data-page-node-id="YWvlP3H8Dndt8upBtDLCTJ"><span data-page-node-id="xUtiaEJhxOLpAPIzlLreK7"><span class="threshold-dot" style="background:#27ae60;" data-page-node-id="ijKALt2xHs7F1Ol9bxeHqb"></span>低估区域</span><span class="threshold-val text-safe" data-page-node-id="OH5Hek5YBONPjfAbdiFakY">&lt; 15</span></li>
-        <li data-page-node-id="TTbELsx4Dqb3wNl8V76Qs3"><span data-page-node-id="13v5P2EaFkNgWgJGouPtop"><span class="threshold-dot" style="background:#5dade2;" data-page-node-id="qvCGsFjTtNYEKhphV1mSzW"></span>合理偏高</span><span class="threshold-val text-normal" data-page-node-id="iohG8wN0feL4VVnXAfn6Kv">15 ~ 25</span></li>
-        <li data-page-node-id="BLG6RCyngV3GD5HpDGqF1E"><span data-page-node-id="MRyNsVVWYhF35S2GRFZ4qu"><span class="threshold-dot" style="background:#f39c12;" data-page-node-id="syQ0zKYMnOREEJqdKYz2LU"></span>高估预警</span><span class="threshold-val text-warning" data-page-node-id="HleCv5vvORz0ckiSBmNINL">25 ~ 30</span></li>
-        <li data-page-node-id="wsYoeam2ggANHf2DvlYZRV"><span data-page-node-id="eDpuesXbePNg9xCH3ug5jV"><span class="threshold-dot" style="background:#e74c3c;" data-page-node-id="dVqUywE2BsayRXGlnGWpHw"></span>极端区域</span><span class="threshold-val text-danger" data-page-node-id="BEMrVl3rRrUAManlXSsE7W">&gt; 30</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Interpretation -->
-  <div class="info-card" id="infoT10y3m" data-page-node-id="MrI6WBU53MImfjF68k3cil">
-    <h3 style="font-size:14px;margin-bottom:10px;" data-page-node-id="ODYzARDoH9vpu7X0LiVDbo">📖 指标解读</h3>
-    <p data-page-node-id="CZLSNjFVJSpHzRe7QIQkay">
-      <strong data-page-node-id="yWjvTALkd7z9FTnozHQBuw">美债10年期与3个月期利差</strong>是美联储最关注的衰退预测指标。
-      短期利率高于长期（利差为负，即<strong data-page-node-id="vkNTfFecSlBBVemX3MZmsm">倒挂</strong>）→ 市场预期经济放缓、未来降息。
-      历史规律：倒挂后 <strong data-page-node-id="j761JtdtgmruebWsdj2Ch0">6~24个月</strong> 内美国经济均出现衰退。
-    </p>
-    <p style="margin-top:10px;" data-page-node-id="ieC8NonPRSz2fa0ETRH4O6">
-      当前利差已从深度倒挂恢复转正，处于<strong data-page-node-id="Pw5AdE3trTv4LDB7Aaf4xY">趋平区间</strong>。
-      利差持续收窄甚至再次转负 → 警惕经济下行；利差扩大至 1% 以上 → 曲线正常化，偏乐观。
-    </p>
-  </div>
-
-  <div class="info-card" id="infoShiller" style="display:none;" data-page-node-id="NFfApAs5HQ09aUVpiHnhMK">
-    <h3 style="font-size:14px;margin-bottom:10px;" data-page-node-id="aazVihSDmBaJPFyBEBJf8A">📖 席勒市盈率解读</h3>
-    <p data-page-node-id="oi4fHC5SYdczyna6yTTArW">
-      <strong data-page-node-id="bor7ReZHSpfpi8Cf1eoMX3">席勒市盈率（CAPE）</strong>由诺奖得主 Robert Shiller 提出，用标普500过去<strong data-page-node-id="S1jmsRPBJ0b3CL9s9SyUsH">10年平均通胀调整后盈利</strong>计算市盈率，消除经济周期波动。
-      当前 PE10 约 <strong data-page-node-id="udp32LoFte4QcCXgl1aqEZ">41.66</strong>（2026年7月），远高于历史均值 ~17。
-    </p>
-    <p style="margin-top:10px;" data-page-node-id="FecUQq7jTtbMFORwvoK5fq">
-      CAPE &lt; 15 → 低估区域；15~25 → 合理偏高；25~30 → 高估预警；&gt; 30 → 极端区域（仅1929、2000出现过）。
-      注意：CAPE 高位不一定立即下跌，但长期回报预期显著降低。
-    </p>
-  </div>
-  <!-- Daily Analysis (auto-updated by WorkBuddy 10:00 automation) -->
-  <div class="info-card" id="infoDaily" data-page-node-id="DAILY_ANALYSIS_CARD">
-    <h3 style="font-size:14px;margin-bottom:10px;" data-page-node-id="DAILY_ANALYSIS_TITLE">🗓️ 每日解读 · WorkBuddy 10:00 例报摘要</h3>
 <!-- DAILY_ANALYSIS_START -->
-    <p style="margin-top:10px;">2026-12-11（周五）例报摘要</p>
-    <ul style="margin:6px 0 6px 18px;padding:0;">
-    <li style="margin:3px 0;"><strong>隔夜美股重挫</strong>：道指 -3.13%、纳指 -3.03%、标普 -2.91%，费城半导体 -4.69%。导火索：通胀粘性（11月CPI同比3.7%）+ 瑞银预计2027年1、3月各加息一次 + AI基建融资担忧</li>
-    <li style="margin:3px 0;"><strong>美债10Y-3M利差 +0.689 个百分点</strong>（10Y 4.929% / 3M 4.24%），未倒挂，曲线陡峭化</li>
-    <li style="margin:3px 0;">席勒市盈率为月频数据，multpl.com 今日网络不可达，已复用页面内已有数据</li>
-    <li style="margin:3px 0;"><strong>A股午盘</strong>：沪指 -1.02%、创业板 -2.14%、科创50 -3.63%；半日成交9,752亿缩量1,157亿；贵金属 -5.12%、半导体 -4.46% 领跌，乳业/旅游/电力逆势</li>
-    <li style="margin:3px 0;"><strong>持仓信号</strong>：红利低波ETF逆势 +0.4%（&quot;成长杀、防守涨&quot;的入场关注日）；现货黄金 -3.9% 至约3,705美元，逼近3,700支撑线；纳指科技ETF溢价率约37%（预警线25%）；USDJPY≈161.4，远离148预警线</li>
-    <li style="margin:3px 0;"><strong>预判</strong>：午后弱势震荡、跌幅有限收窄——恐慌源在隔夜美股而非国内，中央经济工作会议&quot;完善稳市机制&quot;有托底预期；半导体/科创全天难翻红，防守资产占优</li>
-    <li style="margin:3px 0;">数据来源：东方财富妙想、Yahoo Finance；数据时点 2026-12-11 12:00 前后</li>
-    </ul>
+    <div class="brief-summary">
+      <span class="brief-date">2026-12-11</span>
+      <span class="brief-week">周五</span>
+      <h3>例报摘要</h3>
+    </div>
+    <div class="brief-grid">
+      <section class="sec" data-cat="global">
+        <div class="sec-head"><span class="sec-icon">🌍</span><h4>隔夜外盘</h4><span class="sec-tag">外盘</span></div>
+        <ul class="sec-list">
+          <li><strong>美股重挫</strong>：道指 <span class="down">-3.13%</span>、纳指 <span class="down">-3.03%</span>、标普 <span class="down">-2.91%</span>，费城半导体 <span class="down">-4.69%</span>（12/10 美东收盘）</li>
+          <li>导火索：11月CPI同比3.7%通胀粘性 + 瑞银预计2027年1、3月各加息一次 + AI基建融资担忧</li>
+          <li>现货黄金 <span class="down">-3.91%</span>，COMEX 收 3705.4 美元；美债10Y-3M利差 <span class="up">+0.689 个百分点</span>（10Y 4.929% / 3M 4.24%），未倒挂</li>
+        </ul>
+      </section>
+      <section class="sec" data-cat="news">
+        <div class="sec-head"><span class="sec-icon">📰</span><h4>新闻影响（短期 / 长期）</h4><span class="sec-tag">新闻</span></div>
+        <ul class="sec-list">
+          <li><strong>纳指科技ETF</strong>：短期 <span class="down">-3.95%</span>，溢价微幅收缩；长期 加息周期未完、估值中枢持续受压</li>
+          <li><strong>半导体设备ETF</strong>：短期 <span class="down">-4.6%</span>，光刻机板块 <span class="down">-4.81%</span>；长期 存储涨价→设备出货加速逻辑未被破坏（湘财证券）</li>
+          <li><strong>中信证券</strong>：短期 <span class="down">-0.94%</span>，弱于H股中资券商红盘；长期 中央经济工作会议&quot;适度宽松货币 + 完善稳市机制&quot;是券商最直接政策顺风</li>
+          <li><strong>黄金ETF</strong>：短期 <span class="down">-3.36%</span>，吃满金价跌幅；长期 央行购金与去美元化叙事仍在，3700 为机构共识下沿</li>
+          <li><strong>三七互娱</strong>：昨日无增量信息，今日 <span class="down">-1.87%</span> 属板块跟随；长期 新游费用前置→利润后置，等2027年释放</li>
+        </ul>
+      </section>
+      <section class="sec" data-cat="ashare">
+        <div class="sec-head"><span class="sec-icon">📉</span><h4>A股盘面</h4><span class="sec-tag">A股</span></div>
+        <ul class="sec-list">
+          <li><strong>午盘</strong>：沪指 <span class="down">-1.02%</span>（3,615）、深成指 <span class="down">-1.91%</span>、创业板 <span class="down">-2.14%</span>、科创50 <span class="down">-3.63%</span>、沪深300 <span class="down">-1.21%</span></li>
+          <li>半日成交 9,752 亿，缩量 1,157 亿；贵金属 <span class="down">-5.12%</span>、半导体 <span class="down">-4.46%</span> 领跌，乳业/旅游/电力逆势</li>
+          <li>恒指 <span class="down">-1.04%</span>、恒生科技 <span class="down">-0.27%</span>、日经225 <span class="down">-3.03%</span></li>
+        </ul>
+      </section>
+      <section class="sec" data-cat="holding">
+        <div class="sec-head"><span class="sec-icon">💼</span><h4>持仓信号</h4><span class="sec-tag">持仓</span></div>
+        <ul class="sec-list">
+          <li><strong>红利低波ETF</strong>：逆势 <span class="up">+0.4%</span>，典型&quot;成长杀、防守涨&quot;相对弱势日；512890 距60日高点仅 <span class="down">-2.2%</span></li>
+          <li><strong>黄金ETF华夏 518850</strong>：<span class="down">-3.36%</span> 至 7.534；现货金约 3,705 美元，逼近 3,700 支撑线</li>
+          <li><strong>纳指科技ETF景顺 159509</strong>：<span class="down">-3.95%</span> 至 2.578，溢价率约 37%（预警线 25%），溢价收敛是独立亏损来源</li>
+          <li><strong>USDJPY</strong>≈161.4 &gt; 155，无预警；美债利差 +0.689 未倒挂，曲线陡峭化</li>
+        </ul>
+      </section>
+      <section class="sec" data-cat="forecast">
+        <div class="sec-head"><span class="sec-icon">🔭</span><h4>今日预判</h4><span class="sec-tag">预判</span></div>
+        <ul class="sec-list">
+          <li>午后<strong>倾向于</strong>弱势震荡、跌幅有限收窄：恐慌源在隔夜美股而非国内，半日已放量宣泄</li>
+          <li>科创50 / 半导体<strong>大概率</strong>全天领跌，半导体设备ETF今日难翻红</li>
+          <li>中信证券弱于大盘但H股红盘，分化说明内资减β、外资承接，<strong>倾向于</strong>收在 <span class="down">-1%</span> 以内</li>
+          <li>红利低波逆势翻红，防守风格占优；黄金ETF收市看 3,700 得失</li>
+        </ul>
+      </section>
+      <section class="sec" data-cat="signal">
+        <div class="sec-head"><span class="sec-icon">⚠️</span><h4>盯盘信号</h4><span class="sec-tag">信号</span></div>
+        <ul class="sec-list">
+          <li>⚠️ <strong>红利低波入场信号触发</strong>：成长大跌 + 红利逆势上涨，属&quot;相对弱势日&quot;，非绝对回调</li>
+          <li>⚠️ <strong>金价逼近 3,700 线</strong>：COMEX 3,705.4，距预警线仅 5 美元，收盘跌破即为第三次触碰</li>
+          <li>纳指科技ETF溢价率约 37%，未触发 25% 收敛线；成交额半日 9,752 亿，全天预估 1.5–1.6 万亿，落在 1.4–1.8 万亿区间偏下沿</li>
+        </ul>
+      </section>
+    </div>
+    <div class="brief-foot">
+      <div>东方财富妙想、Yahoo Finance、上海中期 / 中财网 / 智通财经；数据时点 2026-12-11 12:00 前后（试跑样例，正式版为 10:00）</div>
+      <div>席勒市盈率为月频数据，multpl.com 今日网络不可达，已复用页面内已有数据</div>
+      <div>本报告由 WorkBuddy 每工作日 10:00 自动生成 · 红色为涨 / 绿色为跌 · 仅供参考，不构成投资建议</div>
+    </div>
   <!-- DAILY_ANALYSIS_END -->
-  </div>
+  </section>
 
-  <!-- Refresh -->
-  <div class="refresh-bar" data-page-node-id="OuTAzeH4QtyIUTXsKlDwxo">
-    <button class="btn-refresh" id="btnRefresh" onclick="fetchLiveData()" data-page-node-id="OOQr7cO5YSFPArE88wtbnI">🔄 刷新实时数据</button>
-    <span class="last-update" id="lastUpdate" data-page-node-id="26oAzIvWXkYFOBtFkbqTqw"></span>
-  </div>
-  <div class="source" data-page-node-id="viWBjTb1o9k6uZjDRWkTBU">
-    数据来源：Yahoo Finance (^TNX / ^IRX) · 仅参考，不构成投资建议
-  </div>
+  <!-- ===== 底部小卡片：美债利差 / 席勒市盈率 ===== -->
+  <section class="mini-card" id="miniMetrics">
+    <div class="mini-head">
+      <div>
+        <h2 id="headerTitle">📊 美债10Y-3M利差监控</h2>
+        <div class="mini-sub" id="headerSub">US 10-Year Minus 3-Month Treasury Yield Spread</div>
+      </div>
+      <span class="mini-badge">辅助指标 · 日频 / 月频</span>
+    </div>
+
+    <div class="indicator-toggle" id="indicatorToggle">
+      <button class="indicator-btn active" data-idx="t10y3m">美债10Y-3M利差</button>
+      <button class="indicator-btn" data-idx="shiller">标普500席勒市盈率</button>
+    </div>
+
+    <div class="spread-card" id="spreadCard">
+      <div class="spread-main">
+        <div class="spread-left">
+          <div class="spread-label" id="spreadLabel">当前利差</div>
+          <div class="spread-value loading" id="spreadValue">--</div>
+          <div class="spread-date" id="spreadDate">加载中...</div>
+        </div>
+        <div class="spread-right">
+          <div class="spread-status" id="spreadStatus">加载中...</div>
+        </div>
+      </div>
+      <div class="yield-row">
+        <div class="yield-item">
+          <div class="label">📊 10Y 国债</div>
+          <div class="value loading" id="yield10Y">--</div>
+        </div>
+        <div class="yield-op">−</div>
+        <div class="yield-item">
+          <div class="label">📉 3M 国债</div>
+          <div class="value loading" id="yield3M">--</div>
+        </div>
+        <div class="yield-op">=</div>
+        <div class="yield-item">
+          <div class="label">利差</div>
+          <div class="value loading" id="yieldSpread">--</div>
+        </div>
+      </div>
+    </div>
+
+    <details class="mini-details" id="miniDetails">
+      <summary>历史走势 · 阈值口径 · 指标说明</summary>
+
+    <div class="chart-card">
+      <h3>📉 历史走势</h3>
+      <div class="chart-container">
+        <canvas id="spreadChart"></canvas>
+      </div>
+      <div class="range-bar" id="rangeBar">
+        <button class="range-btn" data-range="3mo">3个月</button>
+        <button class="range-btn active" data-range="1y">1年</button>
+        <button class="range-btn" data-range="5y">5年</button>
+        <button class="range-btn" data-range="10y">10年</button>
+        <button class="range-btn" data-range="max">成立以来</button>
+      </div>
+      <div class="text-muted" id="rangeInfo"></div>
+    </div>
+
+    <div class="grid" id="cardT10Threshold">
+      <div class="card" id="cardT10A">
+        <h3><span class="dot" style="background:var(--warning);"></span>预警阈值</h3>
+        <ul class="threshold-list">
+          <li><span><span class="threshold-dot" style="background:#5dade2;"></span>正常区间</span><span class="threshold-val text-normal">&gt; 1.00%</span></li>
+          <li><span><span class="threshold-dot" style="background:#f39c12;"></span>趋平预警</span><span class="threshold-val text-warning">0.00% ~ 1.00%</span></li>
+          <li><span><span class="threshold-dot" style="background:#e74c3c;"></span>倒挂（衰退信号）</span><span class="threshold-val text-danger">&lt; 0.00%</span></li>
+        </ul>
+      </div>
+      <div class="card" id="cardT10B">
+        <h3><span class="dot" style="background:var(--blue);"></span>历史参考</h3>
+        <ul class="threshold-list">
+          <li><span>历史均值（1982至今）</span><span class="threshold-val">~1.50%</span></li>
+          <li><span>最近一次倒挂</span><span class="threshold-val">2022.07 → 2024.09</span></li>
+          <li><span>倒挂最深（2023.06）</span><span class="threshold-val text-danger">-1.88%</span></li>
+          <li><span>本轮转正时间</span><span class="threshold-val text-safe">2024年9月</span></li>
+        </ul>
+      </div>
+      <div class="card" id="cardShillerThreshold" style="display:none;">
+        <h3><span class="dot" style="background:var(--warning);"></span>估值区间</h3>
+        <ul class="threshold-list">
+          <li><span><span class="threshold-dot" style="background:#27ae60;"></span>低估区域</span><span class="threshold-val text-safe">&lt; 15</span></li>
+          <li><span><span class="threshold-dot" style="background:#5dade2;"></span>合理偏高</span><span class="threshold-val text-normal">15 ~ 25</span></li>
+          <li><span><span class="threshold-dot" style="background:#f39c12;"></span>高估预警</span><span class="threshold-val text-warning">25 ~ 30</span></li>
+          <li><span><span class="threshold-dot" style="background:#e74c3c;"></span>极端区域</span><span class="threshold-val text-danger">&gt; 30</span></li>
+        </ul>
+      </div>
+    </div>
+
+      <div class="info-card" id="infoT10y3m">
+        <h3>指标解读</h3>
+        <p><strong>美债10年期与3个月期利差</strong>是美联储最关注的衰退预测指标。
+          短期利率高于长期（利差为负，即<strong>倒挂</strong>）→ 市场预期经济放缓、未来降息。
+          历史规律：倒挂后 <strong>6~24个月</strong> 内美国经济均出现衰退。</p>
+        <p style="margin-top:8px;">当前利差已从深度倒挂恢复转正，处于<strong>趋平区间</strong>。
+          利差持续收窄甚至再次转负 → 警惕经济下行；利差扩大至 1% 以上 → 曲线正常化，偏乐观。</p>
+      </div>
+      <div class="info-card" id="infoShiller" style="display:none;">
+        <h3>席勒市盈率解读</h3>
+        <p><strong>席勒市盈率（CAPE）</strong>由诺奖得主 Robert Shiller 提出，用标普500过去<strong>10年平均通胀调整后盈利</strong>计算市盈率，消除经济周期波动。
+          当前 PE10 约 <strong>41.66</strong>（2026年7月），远高于历史均值 ~17。</p>
+        <p style="margin-top:8px;">CAPE &lt; 15 → 低估区域；15~25 → 合理偏高；25~30 → 高估预警；&gt; 30 → 极端区域（仅1929、2000出现过）。
+          注意：CAPE 高位不一定立即下跌，但长期回报预期显著降低。</p>
+      </div>
+    </details>
+
+    <div class="refresh-bar">
+      <button class="btn-refresh" id="btnRefresh" onclick="fetchLiveData()">🔄 刷新实时数据</button>
+      <span class="last-update" id="lastUpdate"></span>
+    </div>
+    <div class="source">数据来源：Yahoo Finance (^TNX / ^IRX) · multpl.com (Shiller CAPE) · 仅参考，不构成投资建议</div>
+  </section>
+
 </div>
 
 <!-- Chart.js (local, no network needed) -->
@@ -419,7 +547,9 @@
     var isT10 = (currentIndicator === 't10y3m');
     document.getElementById('infoT10y3m').style.display = isT10 ? '' : 'none';
     document.getElementById('infoShiller').style.display = isT10 ? 'none' : '';
-    document.getElementById('cardT10Threshold').style.display = isT10 ? '' : 'none';
+    document.getElementById('cardT10Threshold').style.display = '';
+    document.getElementById('cardT10A').style.display = isT10 ? '' : 'none';
+    document.getElementById('cardT10B').style.display = isT10 ? '' : 'none';
     document.getElementById('cardShillerThreshold').style.display = isT10 ? 'none' : '';
     document.getElementById('btnRefresh').style.display = isT10 ? '' : 'none';
   }
@@ -468,6 +598,7 @@
   function roundTo(v, d) { return Math.round(v * Math.pow(10, d)) / Math.pow(10, d); }
 
   function renderChart(range) {
+    if (chartDetails && !chartDetails.open) return;
     if (currentIndicator === 't10y3m') renderSpreadChart(range);
     else renderShillerChart(range);
   }
@@ -609,6 +740,16 @@
     }
     btn.disabled = false; btn.textContent = '刷新实时数据';
   };
+
+  // ===== CHART DETAILS TOGGLE =====
+  var chartDetails = document.getElementById('miniDetails');
+  if (chartDetails) {
+    chartDetails.addEventListener('toggle', function() {
+      if (!chartDetails.open) return;
+      if (chartInstance) { chartInstance.resize(); }
+      else if (typeof Chart !== 'undefined') { renderChart(currentRange); }
+    });
+  }
 
   // ===== INIT =====
   updateUI();
