@@ -2,7 +2,7 @@
 美债10Y-3M利差仪表盘 — 数据刷新 + HTML 重新生成
 用于 GitHub Actions 定时任务，每次运行都会拉取最新数据并内嵌到 HTML 中。
 """
-import json, urllib.request, os, time
+import json, urllib.request, os, time, re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 RANGES = {'3mo': '3mo', '1y': '1y', '5y': '5y', '10y': '10y', 'max': 'max'}
@@ -120,16 +120,30 @@ def main():
     ranges_js = json.dumps(ranges_data, separators=(',', ':'))
     live_js = json.dumps(live)
 
-    # Also fetch Shiller PE data
-    print('Fetching Shiller PE data...')
-    shiller_rows = fetch_shiller_pe()
-    shiller_js = json.dumps(shiller_rows, separators=(',', ':'))
-
+    # Read current HTML first (needed for Shiller fallback)
     html_path = os.path.join(BASE, 't10y3m-dashboard.html')
     with open(html_path, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    import re
+    # Also fetch Shiller PE data.
+    # multpl.com is unreachable in some network environments (502); Shiller PE is
+    # monthly data, so on failure we keep the previously embedded series instead
+    # of aborting the whole daily update.
+    print('Fetching Shiller PE data...')
+    shiller_rows = []
+    try:
+        shiller_rows = fetch_shiller_pe()
+    except Exception as e:
+        print(f'  Shiller PE fetch error: {e}')
+    if not shiller_rows:
+        m = re.search(r'const SHILLER_DATA = (\[.*?\]);', html, flags=re.DOTALL)
+        if m:
+            shiller_rows = json.loads(m.group(1))
+            print(f'  Fallback: reuse embedded SHILLER_DATA ({len(shiller_rows)} points, latest={shiller_rows[-1]["v"]})')
+        else:
+            raise Exception('Shiller PE data unavailable and no embedded fallback found')
+    shiller_js = json.dumps(shiller_rows, separators=(',', ':'))
+
     # Replace RANGES_DATA
     pattern = r'(const RANGES_DATA = )\{.*?\};(?=\s*\n\s*const SHILLER_DATA)'
     replacement = f'\\1{ranges_js};'
