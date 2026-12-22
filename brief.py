@@ -48,8 +48,9 @@ def rows(keys):
         item(f'{q[k][1]} {k[2:]} **{q[k][3]}**（{value(k,32):+.2f}%）· {t:%m-%d %H:%M}')
 if not all(today(k) for k in cn):
     raise ValueError('Missing current trading session')
-section('🌍 隔夜外盘')
+section('🌍 全球市场 · 隔夜外盘与 A 股')
 rows(us)
+rows(cn)
 section('📰 财经新闻 · 北京时间')
 news=[]
 try:
@@ -79,13 +80,12 @@ for _,title,t,u in sorted(news,key=lambda x:(x[0],x[2]),reverse=True)[:5]:
 if not news:
     item('新浪财经近24小时未取得可核验新闻。')
     print('::warning::no fresh headlines')
-section('📉 A股盘面')
-rows(cn)
+section('📉 沪深成交')
 if today(cn[0]) and today(cn[1]):
     turnover=sum(value(k,37) for k in cn[:2])/1e8
     status=('缩量' if turnover<1.4 else '活跃' if turnover>=1.8 else '中间区间') if all(stamp(k).hour>=15 for k in cn[:2]) else '盘中累计，不与全天阈值比较'
     item(f'沪深合计 {turnover:.3f} 万亿元，{status}。全天参考线 1.4 / 1.8 万亿元。')
-section('跨市场数据与基金估值')
+section('💱 金汇与基金估值')
 premium=None
 k=fund[0]
 try:
@@ -117,7 +117,7 @@ for key,n,clock,label in [('hf_XAU',0,6,'现货黄金（美元/盎司）'),('fx_
 from holdings import build
 overview=build(q, fund, stamp, now, premium)
 lines[1:1]=overview
-section('🔭 市场广度')
+section('🔭 指数表现')
 if all(today(k) for k in cn):
     up=sum(value(k,32)>0 for k in cn)
     item(f'三大指数中 {up} 个上涨。收盘后复核成交额和创业板相对表现，盘中信号可能变化。')

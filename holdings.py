@@ -41,7 +41,9 @@ def build(q, funds, stamp, now, premium):
             view='已收盘，以实际涨跌为准'
         rows.append(' | '.join([name,k[2:],price,f'{d:+.2f}%',action,tip,low,high,prev,t.strftime('%H:%M:%S'),view,short,long]))
     lead=f'{now:%Y-%m-%d %H:%M} 北京时间 · 六项持仓中 {sum(d>0 for d,_ in moves)} 涨、{sum(d<0 for d,_ in moves)} 跌。相对领先的是{max(moves)[1]}，相对落后的是{min(moves)[1]}。'
-    return ['','### 今日持仓操作参考',lead,'标的 | 代码 | 现价 | 涨跌 | 建议 | 操作条件 | 日低 | 日高 | 前收 | 时间 | 收盘预判 | 1–3周 | 6–12个月',' | '.join(['---']*13),*rows,'']
+    if premium is not None and premium>25:
+        lead+=f' 纳指科技参考溢价 {premium:.2f}%，净值可能滞后，暂不追价。'
+    return ['', '### 今日持仓操作参考' ,lead,'标的 | 代码 | 现价 | 涨跌 | 建议 | 操作条件 | 日低 | 日高 | 前收 | 时间 | 收盘预判 | 1–3周 | 6–12个月',' | '.join(['---']*13),*rows,'']
 
 def render(raw):
     marker='### 今日持仓操作参考\n'
@@ -63,8 +65,13 @@ def render(raw):
     for line in lines[3:]:
         name,code,p,d,a,tip,l,h,prev,t,view,short,long=map(escape,line.split(' | '))
         color='up' if d.startswith('+') else 'down'
+        width=float(h)-float(l)
+        where=100*(float(p)-float(l))/width if width else 50
         out.append(f"""<details><summary><div class="quote"><b>{name} <small>{code}</small></b><b>{p}</b><b class="{color}">{d}</b><b>{a} ⌄</b></div>{tip}</summary>
         <div class="notes"><small>腾讯行情 {t} · 前收 {prev} · 日低 {l} · 日高 {h}</small>
+        <div style="height:5px;border-radius:4px;background:#96aabb50;margin:14px 6px">
+        <div style="position:relative;left:{where:.1f}%;top:-4px;transform:translateX(-50%);border-radius:50%;width:13px;height:13px;background:#168b84"></div></div>
+        <small>现价位于日内区间的 {where:.0f}% 处 · 左侧为低点，右侧为高点</small>
         <p><b>今日</b>　按相对前收的盘中走势，{view}。若价格跨过前收并站稳，需重估。</p>
         <p><b>1–3 周</b>　{short}。</p><p><b>6–12 个月</b>　{long}。</p>
         <p><b>支撑 {l}</b>　守住仍有企稳机会，跌破且未收回则下行风险增加。</p>
