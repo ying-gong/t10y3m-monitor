@@ -2,8 +2,8 @@ name: 每日更新美债利差数据
 
 on:
   schedule:
-    # 北京时间周一至周五 10:00，实际启动时间可能延迟
-    - cron: '0 2 * * 1-5'
+    # 北京时间周一至周五 10:30、14:30，实际启动时间可能延迟
+    - cron: '30 2,6 * * 1-5'
   workflow_dispatch:  # 支持手动触发
 
 concurrency: daily-market-dashboard
@@ -23,7 +23,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 核对沪深交易日期
+        id: market
+        run: python market_day.py
+
       - name: 获取最新数据并更新仪表盘
+        if: steps.market.outputs.active == 'true'
         run: |
           python brief.py
           cp t10y3m-dashboard.html "$RUNNER_TEMP/before.html"
@@ -35,9 +40,10 @@ jobs:
           grep -q "briefDateBadge.*$(date +%F)" t10y3m-dashboard.html
 
       - name: 提交更新
+        if: steps.market.outputs.active == 'true'
         run: |
           git config user.name "T10Y3M Bot"
           git config user.email "bot@t10y3m.monitor"
           git add t10y3m-dashboard.html daily_brief.md
-          git diff --staged --quiet || git commit -m "chore: daily data update $(date +%Y-%m-%d)"
+          git diff --staged --quiet || git commit -m "chore: daily data update $(date +%Y-%m-%d_%H%M)"
           git push

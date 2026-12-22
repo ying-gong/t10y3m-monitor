@@ -8,7 +8,7 @@ from pathlib import Path
 BJ = dt.timezone(dt.timedelta(hours=8))
 now = dt.datetime.now(BJ)
 day = now.strftime('%Y-%m-%d')
-lines = [f"## {day}（周{'一二三四五六日'[now.weekday()]}）例报摘要"]
+lines = [f"## {day}（周{'一二三四五六日'[now.weekday()]}）{now:%H:%M} 盘面简报"]
 def section(title):
     lines.append('\n### '+title)
 def item(s):
@@ -46,8 +46,8 @@ def rows(keys):
     for k in keys:
         t=stamp(k)
         item(f'{q[k][1]} {k[2:]} **{q[k][3]}**（{value(k,32):+.2f}%）· {t:%m-%d %H:%M}')
-if not any(today(k) for k in cn):
-    item('未取到今日A股报价，以下为最近交易日，可能休市或行情延迟。')
+if not all(today(k) for k in cn):
+    raise ValueError('Missing current trading session')
 section('🌍 隔夜外盘')
 rows(us)
 section('📰 财经新闻 · 北京时间')
