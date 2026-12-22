@@ -2,13 +2,16 @@ name: 每日更新美债利差数据
 
 on:
   schedule:
-    # 北京时间每天早上7点（UTC 23:00前一天）美股收盘后更新
-    - cron: '0 23 * * 1-5'
+    # 北京时间周一至周五 10:00，实际启动时间可能延迟
+    - cron: '0 2 * * 1-5'
   workflow_dispatch:  # 支持手动触发
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Shanghai
     permissions:
       contents: write
     steps:
@@ -19,7 +22,13 @@ jobs:
           python-version: '3.12'
 
       - name: 获取最新数据并更新仪表盘
-        run: python regenerate.py
+        run: |
+          python regenerate.py
+          if head -n 1 daily_brief.md | grep -q "^## $(date +%F)"; then
+            python daily_analysis.py daily_brief.md
+          else
+            echo "::warning::今日简报尚未生成，保留原简报和日期"
+          fi
 
       - name: 提交更新
         run: |
