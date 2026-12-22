@@ -52,7 +52,9 @@ def inline(esc_line):
         cls = 'up' if token.lstrip().startswith('+') else 'down'
         return '<span class="%s">%s</span>' % (cls, token)
 
-    return NUM_RE.sub(color, s)
+    s = NUM_RE.sub(color, s)
+    return re.sub(r'\[原文\]\((https?://[\w.-]+\.sina\.com\.cn/[\w./-]+)\)$',
+                  r'<a href="\1" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a>', s)
 
 
 def md_to_html(text):

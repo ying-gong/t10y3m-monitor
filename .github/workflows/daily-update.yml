@@ -6,6 +6,8 @@ on:
     - cron: '0 2 * * 1-5'
   workflow_dispatch:  # 支持手动触发
 
+concurrency: daily-market-dashboard
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -23,17 +25,19 @@ jobs:
 
       - name: 获取最新数据并更新仪表盘
         run: |
-          python regenerate.py
-          if head -n 1 daily_brief.md | grep -q "^## $(date +%F)"; then
-            python daily_analysis.py daily_brief.md
-          else
-            echo "::warning::今日简报尚未生成，保留原简报和日期"
+          python brief.py
+          cp t10y3m-dashboard.html "$RUNNER_TEMP/before.html"
+          if ! python regenerate.py; then
+            cp "$RUNNER_TEMP/before.html" t10y3m-dashboard.html
+            echo "::warning::美债行情更新失败，保留前次图表"
           fi
+          python daily_analysis.py daily_brief.md
+          grep -q "briefDateBadge.*$(date +%F)" t10y3m-dashboard.html
 
       - name: 提交更新
         run: |
           git config user.name "T10Y3M Bot"
           git config user.email "bot@t10y3m.monitor"
-          git add t10y3m-dashboard.html
+          git add t10y3m-dashboard.html daily_brief.md
           git diff --staged --quiet || git commit -m "chore: daily data update $(date +%Y-%m-%d)"
           git push
