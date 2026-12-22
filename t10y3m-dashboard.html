@@ -217,14 +217,14 @@ canvas { width:100%; height:100%; }
     <div class="hero-left">
       <div class="kicker"><span class="live-dot"></span> WORKBUDDY · DAILY MARKET BRIEF</div>
       <h1 class="hero-title">今日盘面 · 持仓影响速览</h1>
-      <p class="hero-sub">前一日新闻 × 隔夜外盘 × A股开盘 —— 短期 / 长期影响分层，附盯盘信号</p>
+      <p class="hero-sub">盘中报价 · 操作条件 · 海外与 A 股市场 · 宏观历史数据</p>
     </div>
     <div class="hero-right">
       <div class="hero-date" id="briefDateBadge">2026-12-22 · 周二</div>
-      <div class="hero-stamp">每工作日 10:00（北京时间）自动更新</div>
+      <div class="hero-stamp">交易日 10:30 / 14:30 北京时间计划更新，以上方日期及下方快照为准</div>
       <div class="hero-tags">
-        <span class="tag tag-a">5 只持仓</span>
-        <span class="tag tag-b">4 项盯盘信号</span>
+        <span class="tag tag-a">6 项持仓</span>
+        <span class="tag tag-b">三周期研判</span>
       </div>
     </div>
   </header>
@@ -246,10 +246,49 @@ canvas { width:100%; height:100%; }
       </div>
     </div>
 <!-- DAILY_ANALYSIS_START -->
-    <div class="brief-summary">
+<style>
+    .positions{font-size:15px;line-height:1.7;margin:12px 0 24px;font-variant-numeric:tabular-nums}
+    .positions details{border-bottom:1px solid #94a3b855;padding:13px 4px}
+    .positions summary{cursor:pointer;list-style:none}
+    .positions .quote{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;align-items:center;gap:4px}
+    .positions .guide{background:#12847f14;border-radius:12px;padding:14px}
+    .positions small{opacity:.8}.positions .notes{padding:10px 12px;border-left:3px solid #31958d;margin-top:10px}
+    .positions a{color:inherit;text-decoration:underline}
+    @media(max-width:580px){.positions .quote{font-size:13px;grid-template-columns:1.4fr .8fr 1fr .8fr}.positions .quote small{display:block}.positions{font-size:14px}}
+    </style><div class="positions" id="positions"><div class="guide"><b>2026-12-22 14:23 北京时间 · 六项持仓中 2 涨、4 跌。相对领先的是三七互娱，相对落后的是半导体设备。</b><br>今日持仓操作参考 · 场内价（元） · 点击任一行查看三周期研判</div><details><summary><div class="quote"><b>纳指科技 <small>159509</small></b><b>2.819</b><b class="down">-0.07%</b><b>观望 ⌄</b></div>溢价未回落或未核清前不加仓，跌破 2.792 留意减仓风险</summary>
+        <div class="notes"><small>腾讯行情 14:23:30 · 前收 2.821 · 日低 2.792 · 日高 2.844</small>
+        <p><b>今日</b>　按相对前收的盘中走势，预计围绕前收震荡。若价格跨过前收并站稳，需重估。</p>
+        <p><b>1–3 周</b>　优先核对场内溢价，溢价收窄可能抵消指数反弹。</p><p><b>6–12 个月</b>　科技盈利若能消化高利率，指数有上行空间，ETF 仍有溢价回落风险。</p>
+        <p><b>支撑 2.792</b>　守住仍有企稳机会，跌破且未收回则下行风险增加。</p>
+        <p><b>压力 2.844</b>　站稳有利于延续反弹，冲高回落则警惕卖压。</p></div></details><details><summary><div class="quote"><b>半导体设备 <small>159558</small></b><b>0.867</b><b class="down">-3.77%</b><b>观望 ⌄</b></div>先等 0.867 企稳，跌破不急买，收复 0.911 再评估加仓</summary>
+        <div class="notes"><small>腾讯行情 14:23:30 · 前收 0.901 · 日低 0.867 · 日高 0.911</small>
+        <p><b>今日</b>　按相对前收的盘中走势，偏向收跌。若价格跨过前收并站稳，需重估。</p>
+        <p><b>1–3 周</b>　观察板块成交和设备订单，若反弹缺乏量能则仍有抛压。</p><p><b>6–12 个月</b>　资本开支持续增长利于设备需求，扩产放缓则需下调预期。</p>
+        <p><b>支撑 0.867</b>　守住仍有企稳机会，跌破且未收回则下行风险增加。</p>
+        <p><b>压力 0.911</b>　站稳有利于延续反弹，冲高回落则警惕卖压。</p></div></details><details><summary><div class="quote"><b>中信证券 <small>600030</small></b><b>25.05</b><b class="down">-0.52%</b><b>持有 ⌄</b></div>若跌破 24.97 且反抽未收回，可考虑减仓</summary>
+        <div class="notes"><small>腾讯行情 14:23:34 · 前收 25.18 · 日低 24.97 · 日高 25.17</small>
+        <p><b>今日</b>　按相对前收的盘中走势，偏向收跌。若价格跨过前收并站稳，需重估。</p>
+        <p><b>1–3 周</b>　若两市交投持续回暖，券商有修复机会。</p><p><b>6–12 个月</b>　融资需求与交易活跃度提升有利收入，市场低迷则承压。</p>
+        <p><b>支撑 24.97</b>　守住仍有企稳机会，跌破且未收回则下行风险增加。</p>
+        <p><b>压力 25.17</b>　站稳有利于延续反弹，冲高回落则警惕卖压。</p></div></details><details><summary><div class="quote"><b>三七互娱 <small>002555</small></b><b>15.05</b><b class="up">+3.15%</b><b>持有 ⌄</b></div>突破 15.19 站稳继续持有，冲高回落可考虑分批卖出</summary>
+        <div class="notes"><small>腾讯行情 14:23:33 · 前收 14.59 · 日低 14.48 · 日高 15.19</small>
+        <p><b>今日</b>　按相对前收的盘中走势，偏向收涨。若价格跨过前收并站稳，需重估。</p>
+        <p><b>1–3 周</b>　关注新品上线与流水，缺少业绩验证时防范冲高回落。</p><p><b>6–12 个月</b>　留存和投放回报改善才有利于利润增长，获客成本是风险。</p>
+        <p><b>支撑 14.48</b>　守住仍有企稳机会，跌破且未收回则下行风险增加。</p>
+        <p><b>压力 15.19</b>　站稳有利于延续反弹，冲高回落则警惕卖压。</p></div></details><details><summary><div class="quote"><b>黄金ETF <small>518850</small></b><b>7.477</b><b class="down">-1.32%</b><b>观望 ⌄</b></div>先等 7.468 企稳，跌破不急买，收复 7.533 再评估加仓</summary>
+        <div class="notes"><small>腾讯行情 14:23:33 · 前收 7.577 · 日低 7.468 · 日高 7.533</small>
+        <p><b>今日</b>　按相对前收的盘中走势，偏向收跌。若价格跨过前收并站稳，需重估。</p>
+        <p><b>1–3 周</b>　美债实际利率回落有利于金价修复，反之反弹受限。</p><p><b>6–12 个月</b>　降息和避险需求可能支持黄金，人民币升值会削弱本币回报。</p>
+        <p><b>支撑 7.468</b>　守住仍有企稳机会，跌破且未收回则下行风险增加。</p>
+        <p><b>压力 7.533</b>　站稳有利于延续反弹，冲高回落则警惕卖压。</p></div></details><details><summary><div class="quote"><b>红利低波 <small>512890</small></b><b>1.234</b><b class="up">+0.65%</b><b>持有 ⌄</b></div>回踩 1.220 企稳可考虑分批加仓，跌破则等待</summary>
+        <div class="notes"><small>腾讯行情 14:23:31 · 前收 1.226 · 日低 1.220 · 日高 1.234</small>
+        <p><b>今日</b>　按相对前收的盘中走势，偏向收涨。若价格跨过前收并站稳，需重估。</p>
+        <p><b>1–3 周</b>　成长板块回落时可能相对占优，风格切换时警惕回撤。</p><p><b>6–12 个月</b>　持续分红支撑长期回报，企业盈利下滑或削减分红会削弱这一判断。</p>
+        <p><b>支撑 1.220</b>　守住仍有企稳机会，跌破且未收回则下行风险增加。</p>
+        <p><b>压力 1.234</b>　站稳有利于延续反弹，冲高回落则警惕卖压。</p></div></details><small>日内高低点仅作临时观察线。以上为规则推演，信心较低，未计入个人成本与仓位。报价可能延迟，不构成投资建议。</small></div>    <div class="brief-summary">
       <span class="brief-date">2026-12-22</span>
       <span class="brief-week">周二</span>
-      <h3>例报摘要</h3>
+      <h3>14:23 盘面简报</h3>
     </div>
     <div class="brief-grid">
       <section class="sec" data-cat="global">
@@ -263,51 +302,35 @@ canvas { width:100%; height:100%; }
       <section class="sec" data-cat="news">
         <div class="sec-head"><span class="sec-icon">📰</span><h4>财经新闻 · 北京时间</h4><span class="sec-tag">新闻</span></div>
         <ul class="sec-list">
-          <li>12-22 12:00 港股午评：恒指涨0.22% 科指跌1.57% 科网股、芯片股普跌 港口及航运板块活跃 <a href="https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-22/doc-inkeypiy2673708.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
-          <li>12-22 10:52 韩国大幅上调经济增长预期 预计芯片热潮将继续提振国内需求 <a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkeypka1873439.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
-          <li>12-22 10:22 光大期货1222黄金点评：鹰派讲话击退早盘冲高，金价重心继续下行 <a href="https://finance.sina.com.cn/money/nmetal/hjzx/2026-12-22/doc-inkeyhzv7329666.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
-          <li>12-22 10:10 芯片股拖累韩国Kospi指数下跌 外资连续12个交易日净卖出 <a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkeyiae1961703.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
-          <li>12-22 09:45 心动公司早盘涨超5% 近期上线轻量互动游戏平台TapTap Play <a href="https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-22/doc-inkeyiae1003909.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
+          <li>12-22 12:00 港股午评：恒指涨0.22% 科指跌1.57% 科网股、芯片股普跌 港口及航运板块活跃 · 关注设备订单和资本开支能否兑现，海外走势不能直接等同于国内设备需求 <a href="https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-22/doc-inkeypiy2673708.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
+          <li>12-22 10:52 韩国大幅上调经济增长预期 预计芯片热潮将继续提振国内需求 · 关注设备订单和资本开支能否兑现，海外走势不能直接等同于国内设备需求 <a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkeypka1873439.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
+          <li>12-22 12:14 日本30年期国债收益率上升5个基点至3.98% · 利率上行可能压制黄金和成长股估值，回落则压力缓解 <a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkeypka1955526.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
+          <li>12-22 14:21 “大空头”伯里：AI泡沫已破灭，做空Anthropic时机已近 · 科技股波动可能传导至纳指科技 ETF，另需留意溢价 <a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkeytrw2633641.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
+          <li>12-22 14:16 特朗普：民主党给伊朗颁发了“希望证书” · 与个别持仓的直接关联尚待核实 <a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkeytrw2630427.shtml" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">原文</a></li>
         </ul>
       </section>
       <section class="sec" data-cat="ashare">
         <div class="sec-head"><span class="sec-icon">📉</span><h4>A股盘面</h4><span class="sec-tag">A股</span></div>
         <ul class="sec-list">
-          <li>上证指数 000001 <strong>3607.21</strong>（<span class="down">-0.47%</span>）· 12-22 12:05</li>
-          <li>深证成指 399001 <strong>10702.73</strong>（<span class="down">-1.20%</span>）· 12-22 12:05</li>
-          <li>创业板指 399006 <strong>2320.79</strong>（<span class="down">-1.88%</span>）· 12-22 12:05</li>
-          <li>沪深合计 0.868 万亿元，盘中累计，不与全天阈值比较。全天参考线 1.4 / 1.8 万亿元。</li>
+          <li>上证指数 000001 <strong>3604.65</strong>（<span class="down">-0.54%</span>）· 12-22 14:23</li>
+          <li>深证成指 399001 <strong>10660.37</strong>（<span class="down">-1.59%</span>）· 12-22 14:23</li>
+          <li>创业板指 399006 <strong>2299.47</strong>（<span class="down">-2.78%</span>）· 12-22 14:23</li>
+          <li>沪深合计 1.218 万亿元，盘中累计，不与全天阈值比较。全天参考线 1.4 / 1.8 万亿元。</li>
         </ul>
       </section>
-      <section class="sec" data-cat="holding">
-        <div class="sec-head"><span class="sec-icon">💼</span><h4>持仓与观察标的</h4><span class="sec-tag">持仓</span></div>
-        <ul class="sec-list">
-          <li>纳指科技ETF景顺 159509 <strong>2.820</strong>（<span class="down">-0.04%</span>）· 12-22 12:05</li>
-          <li>半导体设备ETF易方达 159558 <strong>0.878</strong>（<span class="down">-2.55%</span>）· 12-22 12:05</li>
-          <li>中信证券 600030 <strong>25.06</strong>（<span class="down">-0.48%</span>）· 12-22 12:05</li>
-          <li>三七互娱 002555 <strong>15.02</strong>（<span class="up">+2.95%</span>）· 12-22 12:05</li>
-          <li>黄金ETF华夏 518850 <strong>7.525</strong>（<span class="down">-0.69%</span>）· 12-22 12:05</li>
-          <li>红利低波ETF华泰柏瑞 512890 <strong>1.228</strong>（<span class="up">+0.16%</span>）· 12-22 12:05</li>
-        </ul>
-      </section>
-      <section class="sec" data-cat="signal">
-        <div class="sec-head"><span class="sec-icon">⚠️</span><h4>盯盘信号</h4><span class="sec-tag">信号</span></div>
-        <ul class="sec-list">
-          <li>159509 参考溢价 <strong>37.85%</strong>（参考净值 2.0457），高于 25% 监测线，非最终净值。</li>
-          <li>512890 未达 ≤1.20 参考线，较创业板指 <span class="up">+2.04 个百分点</span>。</li>
-          <li>现货黄金（美元/盎司） <strong>3603.34</strong> · 12:19:00，跌破 3700。</li>
-          <li>USDJPY <strong>161.65</strong> · 12:19:36，高于 155。</li>
-        </ul>
-      </section>
-      <section class="sec" data-cat="forecast">
-        <div class="sec-head"><span class="sec-icon">🔭</span><h4>今日观察</h4><span class="sec-tag">预判</span></div>
+      <section class="sec" data-cat="global">
+        <div class="sec-head"><span class="sec-icon">🔭</span><h4>市场广度</h4><span class="sec-tag">要点</span></div>
         <ul class="sec-list">
           <li>三大指数中 0 个上涨。收盘后复核成交额和创业板相对表现，盘中信号可能变化。</li>
         </ul>
       </section>
     </div>
     <div class="brief-foot">
-      <div>采集于北京时间 2026-12-22 12:19。腾讯行情（美股为美东时间，A股为北京时间），新浪财经滚动新闻、现货金和美元兑日元。报价可能延迟，仅供信息参考，不构成投资建议。</div>
+      <div>159509 参考溢价 <strong>37.80%</strong>（参考净值 2.0457），高于 25% 监测线，非最终净值。</div>
+      <div>512890 未达 ≤1.20 参考线，较创业板指 <span class="up">+3.43 个百分点</span>。</div>
+      <div>现货黄金（美元/盎司） <strong>3600.50</strong> · 14:23:00，跌破 3700。</div>
+      <div>USDJPY <strong>161.61</strong> · 14:23:28，高于 155。</div>
+      <div>采集于北京时间 2026-12-22 14:23。腾讯行情（美股为美东时间，A股为北京时间），新浪财经滚动新闻、现货金和美元兑日元。报价可能延迟，仅供信息参考，不构成投资建议。</div>
       <div>本报告由 WorkBuddy 每工作日 10:00 自动生成 · 红色为涨 / 绿色为跌 · 仅供参考，不构成投资建议</div>
     </div>
   <!-- DAILY_ANALYSIS_END -->

@@ -146,7 +146,11 @@ def main():
         sys.exit(1)
     md_path = sys.argv[1]
     with open(md_path, 'r', encoding='utf-8') as f:
-        content, date, week = md_to_html(f.read())
+        raw = f.read()
+        from holdings import render
+        summary, raw = render(raw)
+        content, date, week = md_to_html(raw)
+        content = summary + content
     with open(DASH, 'r', encoding='utf-8') as f:
         dash = f.read()
     if START not in dash or END not in dash:

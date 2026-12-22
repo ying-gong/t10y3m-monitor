@@ -68,7 +68,14 @@ try:
 except Exception as exc:
     print('::warning::news feed',type(exc).__name__)
 for _,title,t,u in sorted(news,key=lambda x:(x[0],x[2]),reverse=True)[:5]:
-    item(f'{t:%m-%d %H:%M} {title} [原文]({u})')
+    impact = next((v for k,v in [
+        ('芯片|半导体','关注设备订单和资本开支能否兑现，海外走势不能直接等同于国内设备需求'),
+        ('黄金|美联储|利率|国债','利率上行可能压制黄金和成长股估值，回落则压力缓解'),
+        ('证券|券商|成交','成交放大有利于券商经纪业务'),
+        ('游戏|三七互娱','关注新品能否带来持续流水'),
+        ('AI|科技|纳指','科技股波动可能传导至纳指科技 ETF，另需留意溢价')
+    ] if re.search(k,title)), '与个别持仓的直接关联尚待核实')
+    item(f'{t:%m-%d %H:%M} {title} · {impact} [原文]({u})')
 if not news:
     item('新浪财经近24小时未取得可核验新闻。')
     print('::warning::no fresh headlines')
@@ -78,15 +85,15 @@ if today(cn[0]) and today(cn[1]):
     turnover=sum(value(k,37) for k in cn[:2])/1e8
     status=('缩量' if turnover<1.4 else '活跃' if turnover>=1.8 else '中间区间') if all(stamp(k).hour>=15 for k in cn[:2]) else '盘中累计，不与全天阈值比较'
     item(f'沪深合计 {turnover:.3f} 万亿元，{status}。全天参考线 1.4 / 1.8 万亿元。')
-section('💼 持仓与观察标的')
-rows(fund)
-section('⚠️ 盯盘信号')
+section('跨市场数据与基金估值')
+premium=None
 k=fund[0]
 try:
     nav=value(k,78)
     p=100*(value(k)/nav-1)
     if not today(k) or nav<=0 or abs(p-value(k,77))>.15:
         raise ValueError
+    premium=p
     item(f'159509 参考溢价 **{p:.2f}%**（参考净值 {nav:.4f}），{"高于" if p>25 else "不高于"} 25% 监测线，非最终净值。')
 except (IndexError,ValueError,ZeroDivisionError):
     item('159509 溢价暂无法核验。')
@@ -107,7 +114,10 @@ for key,n,clock,label in [('hf_XAU',0,6,'现货黄金（美元/盎司）'),('fx_
         item(f'{label} **{v:.2f}** · {a[clock]}，{signal}。')
     except (KeyError,IndexError,ValueError):
         item(label+' 今日数据暂缺。')
-section('🔭 今日观察')
+from holdings import build
+overview=build(q, fund, stamp, now, premium)
+lines[1:1]=overview
+section('🔭 市场广度')
 if all(today(k) for k in cn):
     up=sum(value(k,32)>0 for k in cn)
     item(f'三大指数中 {up} 个上涨。收盘后复核成交额和创业板相对表现，盘中信号可能变化。')
